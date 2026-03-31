@@ -1,0 +1,26 @@
+# Compiled binaries
+services/event-service/event-service
+services/booking-service/booking-service
+services/payment-service/payment-service
+services/notification-service/notification-service
+
+# Environment
+.env
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

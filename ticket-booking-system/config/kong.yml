@@ -1,0 +1,51 @@
+_format_version: "3.0"
+_transform: true
+
+services:
+  - name: event-service
+    url: http://event-service:8080
+    routes:
+      - name: event-routes
+        paths:
+          - /events
+        strip_path: false
+        methods:
+          - GET
+          - POST
+
+  - name: booking-service
+    url: http://booking-service:8080
+    routes:
+      - name: booking-routes
+        paths:
+          - /bookings
+        strip_path: false
+        methods:
+          - POST
+          - GET
+
+  - name: payment-service
+    url: http://payment-service:8080
+    routes:
+      - name: payment-routes
+        paths:
+          - /payments
+        strip_path: false
+        methods:
+          - POST
+
+  - name: notification-service
+    url: http://notification-service:8080
+    routes:
+      - name: notification-routes
+        paths:
+          - /notify
+        strip_path: false
+        methods:
+          - POST
+
+plugins:
+  - name: rate-limiting
+    config:
+      minute: 20
+      policy: local
